@@ -57,6 +57,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Pertahankan tabel, relasi, indeks, dan data janji temu yang sudah ada.
+
     }
 };

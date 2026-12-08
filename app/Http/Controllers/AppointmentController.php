@@ -18,7 +18,7 @@ use Inertia\Response;
 
 class AppointmentController extends Controller
 {
-    /** Alur 1: pencarian bertingkat (nama + status + spesialisasi + rentang tanggal). */
+
     public function index(Request $request): Response
     {
         Gate::authorize("viewAny", Appointment::class);
@@ -34,7 +34,7 @@ class AppointmentController extends Controller
         ]);
 
         $appointments = Appointment::with(["doctor.specialty", "user:id,name", "room"])
-            ->visibleTo($user)                       // pasien hanya melihat miliknya
+            ->visibleTo($user)
             ->filter($filters, $user->isAdmin())
             ->orderByDesc("appointment_date")
             ->orderBy("appointment_time")
@@ -90,11 +90,10 @@ class AppointmentController extends Controller
         return Inertia::render("appointments/create", $this->formOptions());
     }
 
-    /** Alur 2: pengajuan dengan pemeriksaan jadwal bentrok. */
     public function store(AppointmentRequest $request): RedirectResponse
     {
         try {
-            // user_id diisi lewat relasi, bukan dari isian formulir.
+
             $request->user()->appointments()->create($request->validated());
         } catch (UniqueConstraintViolationException) {
             return back()->withErrors([
@@ -139,7 +138,6 @@ class AppointmentController extends Controller
         return redirect()->route("appointments.index")->with("sukses", "Janji temu dihapus.");
     }
 
-    /** Pasien (pemilik) atau admin membatalkan. */
     public function cancel(Appointment $appointment): RedirectResponse
     {
         Gate::authorize("cancel", $appointment);
@@ -149,12 +147,10 @@ class AppointmentController extends Controller
         return back()->with("sukses", "Janji temu dibatalkan.");
     }
 
-    /** Admin: alur persetujuan (pending -> confirmed -> completed) + penetapan ruangan. */
     public function updateStatus(AppointmentStatusRequest $request, Appointment $appointment): RedirectResponse
     {
         $data = $request->validated();
 
-        // Ruangan hanya bermakna saat dikonfirmasi; saat batal/selesai biarkan apa adanya.
         if ($data["status"] !== Appointment::CONFIRMED) {
             unset($data["room_id"]);
         }

@@ -18,10 +18,10 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($akun as [$nama, $email, $peran]) {
-            // forceFill: "role" memang tidak fillable (mencegah mass assignment).
+
             User::firstOrNew(["email" => $email])->forceFill([
                 "name" => $nama,
-                "password" => Hash::make("password"),   // hash SATU ARAH (bcrypt), tidak bisa dikembalikan
+                "password" => Hash::make("password"),
                 "role" => $peran,
                 "email_verified_at" => now(),
             ])->save();

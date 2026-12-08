@@ -1,16 +1,13 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
-    BookOpen,
     CalendarDays,
     ClipboardList,
     DoorOpen,
-    FolderGit2,
     LayoutGrid,
     Stethoscope,
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -25,9 +22,9 @@ import {
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 
-const mainNavItems: NavItem[] = [
+const allNavItems: (NavItem & { adminOnly?: boolean })[] = [
     {
-        title: 'Dashboard',
+        title: 'Dasbor',
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -50,31 +47,35 @@ const mainNavItems: NavItem[] = [
         title: 'Spesialisasi',
         href: '/specialties',
         icon: Users,
+        adminOnly: true,
     },
     {
         title: 'Rekap',
         href: '/recap',
         icon: ClipboardList,
-    },
-];
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        adminOnly: true,
     },
 ];
 
 export function AppSidebar() {
+
+    const { auth } = usePage().props;
+
+    const isAdmin =
+        (auth?.user as { role?: string } | undefined)?.role === 'admin';
+
+    const mainNavItems = allNavItems.filter(
+        (item) => !item.adminOnly || isAdmin,
+    );
+
     return (
-        <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
+        <Sidebar
+            collapsible="icon"
+            variant="inset"
+            className="border-r border-teal-200/80 bg-gradient-to-b from-white via-teal-50 to-emerald-100 text-slate-800 [&_[data-sidebar=menu-button]]:text-slate-700 [&_[data-sidebar=menu-button]:hover]:bg-teal-100/70 [&_[data-sidebar=menu-button]:hover]:text-teal-900 [&_[data-sidebar=menu-button][data-active=true]]:bg-teal-600 [&_[data-sidebar=menu-button][data-active=true]]:text-white [&_[data-sidebar=sidebar]]:bg-gradient-to-b [&_[data-sidebar=sidebar]]:from-white [&_[data-sidebar=sidebar]]:via-teal-50 [&_[data-sidebar=sidebar]]:to-emerald-100 [&_[data-sidebar=sidebar]]:text-slate-800"
+        >
+
+            <SidebarHeader className="border-b border-teal-100/70 bg-transparent">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
@@ -86,12 +87,11 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
+            <SidebarContent className="bg-transparent">
                 <NavMain items={mainNavItems} />
             </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
+            <SidebarFooter className="border-t border-teal-100/70 bg-transparent">
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

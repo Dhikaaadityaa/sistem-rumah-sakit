@@ -9,7 +9,7 @@ use Inertia\Response;
 
 class RecapController extends Controller
 {
-    /** Halaman rekap: meringkas janji temu, spesialisasi, dan ruangan sekaligus. */
+
     public function __invoke(RecapService $recap): Response
     {
         Gate::authorize("view-recap");

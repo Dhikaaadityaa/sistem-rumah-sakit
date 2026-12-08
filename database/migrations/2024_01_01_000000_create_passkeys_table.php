@@ -26,6 +26,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Pertahankan data passkey jika tabel sudah digunakan.
+
     }
 };

@@ -15,20 +15,6 @@ use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 
-/**
- * @property int $id
- * @property string $name
- * @property string $email
- * @property string $role
- * @property Carbon|null $email_verified_at
- * @property string $password
- * @property string|null $two_factor_secret
- * @property string|null $two_factor_recovery_codes
- * @property Carbon|null $two_factor_confirmed_at
- * @property string|null $remember_token
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden([
     'password',
@@ -38,7 +24,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 ])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
-    /** @use HasFactory<UserFactory> */
+
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     public const ROLE_ADMIN = 'admin';
@@ -64,9 +50,6 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->role === self::ROLE_PATIENT;
     }
 
-    /**
-     * @return HasMany<Appointment, $this>
-     */
     public function appointments(): HasMany
     {
         return $this->hasMany(Appointment::class);

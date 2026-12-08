@@ -27,6 +27,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Jangan menghapus tabel cache yang mungkin sudah digunakan.
+
     }
 };

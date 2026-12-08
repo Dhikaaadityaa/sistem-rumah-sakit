@@ -7,18 +7,8 @@ use App\Http\Controllers\RoomController;
 use App\Http\Controllers\SpecialtyController;
 use Illuminate\Support\Facades\Route;
 
-/*
-| Dimuat dari routes/web.php dengan:  require __DIR__."/hospital.php";
-|
-| Pertanyaan wajib untuk setiap rute baru: SIAPA yang boleh membukanya?
-| Semua rute di bawah berada di dalam kelompok middleware, tidak ada yang terbuka.
-| Lapisan 1 = middleware (auth / role). Lapisan 2 = Policy/Gate di controller dan Form Request.
-*/
-
 Route::middleware(["auth", "verified"])->group(function () {
 
-    // ---- Khusus admin: DIDAFTARKAN LEBIH DULU supaya /doctors/create tidak ----
-    // ---- tertangkap rute /doctors/{doctor} milik semua pengguna di bawah. ----
     Route::middleware("role:admin")->group(function () {
         Route::get("recap", RecapController::class)->name("recap");
 
@@ -32,11 +22,15 @@ Route::middleware(["auth", "verified"])->group(function () {
             ->name("appointments.destroy");
     });
 
-    // ---- Semua pengguna yang sudah masuk (data disaring oleh Policy/kueri) ----
+    Route::middleware("role:patient")->group(function () {
+        Route::resource("appointments", AppointmentController::class)
+            ->only(["create", "store", "edit", "update"]);
+    });
+
     Route::resource("doctors", DoctorController::class)->only(["index", "show"]);
     Route::resource("rooms", RoomController::class)->only("index");
 
     Route::patch("appointments/{appointment}/cancel", [AppointmentController::class, "cancel"])
         ->name("appointments.cancel");
-    Route::resource("appointments", AppointmentController::class)->except("destroy");
+    Route::resource("appointments", AppointmentController::class)->only(["index", "show"]);
 });

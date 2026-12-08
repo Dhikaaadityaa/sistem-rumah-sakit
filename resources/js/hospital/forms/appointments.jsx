@@ -7,7 +7,6 @@ function hariIni() {
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/** Dipakai untuk mengajukan (create) dan mengubah (edit) janji temu oleh pasien. */
 export default function AppointmentForm({ appointment, doctors, slots }) {
     const { data, setData, post, put, processing, errors } = useForm({
         doctor_id: appointment?.doctor_id ?? "",

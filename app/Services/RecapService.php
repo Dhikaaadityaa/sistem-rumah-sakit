@@ -20,6 +20,12 @@ class RecapService
             ->groupBy("status")
             ->pluck("total", "status");
 
+        $bulanExpr = match (DB::getDriverName()) {
+            "sqlite" => "strftime('%Y-%m', appointment_date)",
+            "mysql", "mariadb" => "DATE_FORMAT(appointment_date, '%Y-%m')",
+            default => "TO_CHAR(appointment_date, 'YYYY-MM')",
+        };
+
         return [
             "total_janji" => (int) $perStatus->sum(),
 
@@ -30,7 +36,7 @@ class RecapService
             ])->all(),
 
             "per_bulan" => Appointment::selectRaw(
-                "TO_CHAR(appointment_date, 'YYYY-MM') as bulan, count(*) as total"
+                "{$bulanExpr} as bulan, count(*) as total"
             )
                 ->where(
                     "appointment_date",

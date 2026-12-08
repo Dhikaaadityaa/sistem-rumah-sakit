@@ -8,7 +8,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-/** Admin: konfirmasi / selesaikan / batalkan janji, sambil menetapkan ruangan. */
 class AppointmentStatusRequest extends FormRequest
 {
     public function authorize(): bool

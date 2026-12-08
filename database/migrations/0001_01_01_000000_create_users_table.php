@@ -42,7 +42,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Tabel users dan password_reset_tokens dapat berisi data lama.
-        // Jangan menghapus tabel saat rollback migrasi rekonsiliasi.
+
     }
 };

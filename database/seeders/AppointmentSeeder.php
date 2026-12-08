@@ -8,7 +8,6 @@ use App\Models\Room;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
-/** Data karangan yang masuk akal (bukan "aaa"), tersebar di rentang -6 sampai +7 hari. */
 class AppointmentSeeder extends Seeder
 {
     public function run(): void

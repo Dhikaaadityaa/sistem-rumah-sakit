@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Room;
 use App\Models\User;
 
-/** Semua pengguna masuk boleh MENGECEK ketersediaan ruangan; hanya admin yang mengelola. */
 class RoomPolicy
 {
     public function viewAny(User $user): bool

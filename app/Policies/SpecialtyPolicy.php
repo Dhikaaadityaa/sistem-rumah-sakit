@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Specialty;
 use App\Models\User;
 
-/** Pengelolaan spesialisasi: seluruhnya hanya untuk admin. */
 class SpecialtyPolicy
 {
     public function viewAny(User $user): bool

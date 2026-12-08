@@ -51,6 +51,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Jangan menghapus tabel antrean atau failed_jobs yang mungkin berisi data.
+
     }
 };

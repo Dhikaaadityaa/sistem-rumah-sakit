@@ -93,7 +93,7 @@ export default function Dashboard({
         <>
             <Head title="Dasbor Rumah Sakit" />
 
-            <div className="min-h-full space-y-6 bg-slate-50/70 p-4 md:p-6 lg:p-8">
+            <div className="min-h-full space-y-6 bg-slate-50 p-4 md:p-6 lg:p-8">
                 <section className="flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-teal-800 to-teal-600 p-6 text-white shadow-sm md:flex-row md:items-center md:p-8">
                     <div>
                         <p className="text-sm font-medium text-teal-100">
@@ -108,8 +108,44 @@ export default function Dashboard({
                                 : 'Lihat ringkasan janji temu dan informasi layanan rumah sakit.'}
                         </p>
                     </div>
-                    <div className="flex size-14 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20">
-                        <Activity className="size-7" />
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        {isAdmin ? (
+                            <>
+                                <Link
+                                    href="/doctors"
+                                    className="rounded-xl bg-white/15 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/25"
+                                >
+                                    Kelola Dokter
+                                </Link>
+                                <Link
+                                    href="/rooms"
+                                    className="rounded-xl bg-white/15 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/25"
+                                >
+                                    Kelola Ruangan
+                                </Link>
+                                <Link
+                                    href="/recap"
+                                    className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-teal-800 shadow-sm transition hover:bg-teal-50"
+                                >
+                                    Lihat Rekap
+                                </Link>
+                            </>
+                        ) : (
+                            <>
+                                <Link
+                                    href="/doctors"
+                                    className="rounded-xl bg-white/15 px-4 py-2 text-sm font-medium text-white ring-1 ring-white/25 transition hover:bg-white/25"
+                                >
+                                    Lihat Dokter
+                                </Link>
+                                <Link
+                                    href="/appointments/create"
+                                    className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-teal-800 shadow-sm transition hover:bg-teal-50"
+                                >
+                                    + Buat Janji Temu
+                                </Link>
+                            </>
+                        )}
                     </div>
                 </section>
 

@@ -2,11 +2,6 @@
 
 namespace App\Support;
 
-/**
- * Tanggal disimpan di basis data dalam format Y-m-d.
- * Kelas ini hanya mengubah TAMPILAN: pecah dengan explode("-"),
- * lalu ganti angka bulan menjadi nama bulan Indonesia.
- */
 class Tanggal
 {
     private const BULAN = [
@@ -24,7 +19,6 @@ class Tanggal
         "12" => "Desember",
     ];
 
-    /** "2026-10-05" => "5 Oktober 2026" */
     public static function indonesia(?string $ymd): ?string
     {
         if (! $ymd) {
@@ -36,7 +30,6 @@ class Tanggal
         return ((int) $hari)." ".self::BULAN[$bulan]." ".$tahun;
     }
 
-    /** "2026-10" => "Oktober 2026" (untuk rekap bulanan) */
     public static function bulanTahun(string $ym): string
     {
         [$tahun, $bulan] = explode("-", $ym);

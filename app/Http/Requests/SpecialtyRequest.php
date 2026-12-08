@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 
 class SpecialtyRequest extends FormRequest
 {
-    /** Otorisasi dijalankan SEBELUM validasi: pengguna tak berhak mendapat 403, bukan galat isian. */
+
     public function authorize(): bool
     {
         $specialty = $this->route("specialty");

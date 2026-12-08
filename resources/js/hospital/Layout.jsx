@@ -1,10 +1,6 @@
 import { Head, Link, router, usePage } from "@inertiajs/react";
 import "./hospital.css";
 
-/**
- * Kerangka semua halaman. Menu berasal dari server (props "menu", disaring Gate/Policy);
- * React hanya menggambar. Tidak ada keputusan hak akses di sini.
- */
 export default function Layout({ title, children }) {
     const { menu = [], auth, flash, errors = {} } = usePage().props;
     const path = typeof window !== "undefined" ? window.location.pathname : "";
@@ -13,7 +9,7 @@ export default function Layout({ title, children }) {
         try {
             p = new URL(href, "http://x").pathname;
         } catch {
-            /* abaikan */
+
         }
         return p === "/" ? path === "/" : path === p || path.startsWith(p + "/");
     };

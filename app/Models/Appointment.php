@@ -26,7 +26,6 @@ class Appointment extends Model
         self::CANCELLED => "Dibatalkan",
     ];
 
-    /** Alur status yang sah. Selain ini ditolak oleh Form Request. */
     public const TRANSITIONS = [
         self::PENDING => [self::CONFIRMED, self::CANCELLED],
         self::CONFIRMED => [self::COMPLETED, self::CANCELLED],
@@ -34,7 +33,6 @@ class Appointment extends Model
         self::CANCELLED => [],
     ];
 
-    // user_id TIDAK fillable: selalu diisi lewat $user->appointments()->create().
     protected $fillable = [
         "doctor_id",
         "room_id",
@@ -46,12 +44,11 @@ class Appointment extends Model
 
     protected $casts = [
         "appointment_date" => "date:Y-m-d",
-        "notes" => "encrypted",          // enkripsi DUA ARAH (bisa dibuka dengan APP_KEY)
+        "notes" => "encrypted",
     ];
 
     protected $appends = ["tanggal_indonesia", "jam", "status_label"];
 
-    /** Jam praktik: 08:00 sampai 15:30, tiap 30 menit. */
     public static function slots(): array
     {
         $slots = [];
@@ -94,7 +91,6 @@ class Appointment extends Model
         return self::LABELS[$this->status] ?? $this->status;
     }
 
-    /** Penyaringan DATA di kueri: pasien hanya melihat janji miliknya. */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
         return $user->isAdmin() ? $query : $query->where("user_id", $user->id);
@@ -104,7 +100,7 @@ class Appointment extends Model
     {
         return $query
             ->when($f["q"] ?? null, function (Builder $q, string $term) use ($searchPatient) {
-                // escape % dan _ agar tidak dianggap pola oleh pengguna
+
                 $like = "%".addcslashes($term, "%_\\")."%";
 
                 $q->where(function (Builder $q) use ($like, $searchPatient) {

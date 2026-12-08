@@ -24,6 +24,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Pertahankan kolom role dan indeks pada data lama.
+
     }
 };

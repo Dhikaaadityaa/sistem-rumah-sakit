@@ -7,7 +7,6 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
-/** Dipakai untuk store DAN update janji temu oleh pasien. */
 class AppointmentRequest extends FormRequest
 {
     public function authorize(): bool
@@ -19,10 +18,6 @@ class AppointmentRequest extends FormRequest
             : $this->user()->can("create", Appointment::class);
     }
 
-    /**
-     * Perhatikan: "status", "room_id", dan "user_id" SENGAJA tidak ada di sini.
-     * Pasien tidak boleh menentukan sendiri statusnya, ruangannya, atau pemiliknya.
-     */
     public function rules(): array
     {
         return [

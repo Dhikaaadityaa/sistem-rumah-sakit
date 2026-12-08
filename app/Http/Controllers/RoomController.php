@@ -76,7 +76,7 @@ class RoomController extends Controller
     {
         Gate::authorize("delete", $room);
 
-        $room->delete();   // janji temu yang memakai ruangan ini otomatis room_id = null
+        $room->delete();
 
         return redirect()->route("rooms.index")->with("sukses", "Ruangan dihapus.");
     }

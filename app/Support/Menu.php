@@ -10,11 +10,6 @@ use App\Models\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Gate;
 
-/**
- * Menu dibangun di SERVER dari Gate/Policy yang SAMA dengan yang menjaga aksinya.
- * React hanya menggambar apa yang dikirim. Menyembunyikan menu = kesopanan;
- * penegakan tetap oleh middleware + Policy.
- */
 class Menu
 {
     public static function for(User $user): array

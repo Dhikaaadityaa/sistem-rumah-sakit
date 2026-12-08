@@ -30,6 +30,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Pertahankan tabel dan data kamar yang sudah ada.
+
     }
 };

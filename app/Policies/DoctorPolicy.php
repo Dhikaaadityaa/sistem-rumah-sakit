@@ -5,7 +5,6 @@ namespace App\Policies;
 use App\Models\Doctor;
 use App\Models\User;
 
-/** Semua pengguna masuk boleh MELIHAT dokter; hanya admin yang mengelola. */
 class DoctorPolicy
 {
     public function viewAny(User $user): bool

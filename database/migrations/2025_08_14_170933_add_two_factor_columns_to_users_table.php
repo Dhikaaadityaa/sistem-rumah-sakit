@@ -29,6 +29,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Pertahankan kolom autentikasi agar data pengguna tidak terhapus.
+
     }
 };
